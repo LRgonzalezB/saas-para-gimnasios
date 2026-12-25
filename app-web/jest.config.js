@@ -10,6 +10,9 @@ process.env.TZ = 'America/Lima';
 const CARPETA_SQL = '<rootDir>/supabase-tests/';
 
 module.exports = {
+  // Tiempo máximo por prueba. Va aquí y no dentro de un grupo: ahí Jest lo ignora.
+  // Es amplio porque armar la base de prueba tarda, y más en computadoras lentas.
+  testTimeout: 30000,
   projects: [
     {
       displayName: 'app',
@@ -20,7 +23,6 @@ module.exports = {
     {
       displayName: 'sql',
       testEnvironment: 'node',
-      testTimeout: 30000, // armar la base de prueba toma unos segundos
       testMatch: [`${CARPETA_SQL}**/*.test.ts`],
       transform: {
         // PGlite usa import() dinámico, que Jest no permite: lo cambiamos por require.
