@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo app gimnasio</title>
+<meta name="claude:search" content="Demo clicable de una app web para gimnasios, pensada para el móvil. Tiene tres vistas: el cliente ve si su mensualidad está activa, su entrenamiento del día y rutinas con ejercicios animados; el dueño marca pagos y ve quién está vencido; el administrador gestiona los gimnasios que pagan la suscripción. Diseño de cabecera roja, tarjetas grandes de estado verde o rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+  <div class="cab">
+    <h1 id="nombre-gym">Gym</h1>
+    <small>Demo para enseñar al dueño · datos de ejemplo</small>
+    <!-- Selector de vista: cada enlace cambia la parte de la app que ves -->
+    <nav class="roles" aria-label="Vista">
+      <a href="#cliente">Cliente</a>
+      <a href="#dueno">Dueño</a>
+      <a href="#admin">Super admin</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Aquí app.js dibuja la pantalla que toque -->
+<main id="pantalla"></main>
+
+<!-- Barra inferior: solo se ve en la vista de cliente -->
+<nav class="abajo" id="barra-cliente" hidden aria-label="Secciones del cliente">
+  <div>
+    <button data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Inicio</button>
+    <button data-tab="entrada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3z"/></svg>Entrada</button>
+    <button data-tab="rutinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9v6M5 6v12M19 6v12M22 9v6M5 12h14"/></svg>Rutinas</button>
+    <button data-tab="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-7M20 16V5"/></svg>Progreso</button>
+  </div>
+</nav>
+
+<!-- Ventana que sube desde abajo (detalle de ejercicio, rutina o QR) -->
+<div class="velo" id="velo" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" id="hoja"></div>
+</div>
+
+<!-- Mensaje corto con "Deshacer" -->
+<div class="toast" id="toast" hidden><span id="toast-txt"></span><button id="toast-btn">Deshacer</button></div>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
